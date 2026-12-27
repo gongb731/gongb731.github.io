@@ -32,12 +32,15 @@
   .katex { font-size: 1.08em; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; margin: 14px 0; }
   header { background: #172235; }
-  header a { display: block; max-width: 644px; margin: 0 auto; padding: 0 22px; font-size: 24px; line-height: 58px; font-weight: 700; color: #fff; text-decoration: none; }
+  header div { display: flex; align-items: center; justify-content: space-between; max-width: 644px; height: 58px; margin: 0 auto; padding: 0 22px; }
+  header a { padding: 8px 0; font-size: 24px; line-height: 1.6; font-weight: 700; color: #fff; text-decoration: none; }
+  header nav { display: flex; gap: 18px; }
+  header nav a { font-size: 16px; font-weight: 400; }
   footer { max-width: 644px; margin: 0 auto; padding: 22px 22px 34px; color: #536079; font-size: 15px; }
 </style>
 </head>
 <body>
-<header><a href="/">공B731</a></header>
+<header><div><a href="/">공B731</a><nav><a href="/#posts">글 목록</a><a href="/author/">저자 백</a></nav></div></header>
 <main>
 <h1>푸리에 변환은 왜 중요할까?</h1>
 <p>지난 글에서 원을 여러 개 이어 붙여 고양이를 그렸습니다. 재미있는 그림이지만, 푸리에 변환이 200년 넘게 쓰이는 이유가 고양이 때문은 아닙니다. 이번에는 식을 조금 꺼내 그 이유를 살펴보겠습니다.</p>

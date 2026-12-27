@@ -35,12 +35,15 @@
   label { display: block; }
   a { color: #256f99; font-weight: 700; text-underline-offset: 4px; }
   header { background: #172235; }
-  header a { display: block; max-width: 604px; margin: 0 auto; padding: 0 22px; font-size: 24px; line-height: 58px; font-weight: 700; color: #fff; text-decoration: none; }
+  header div { display: flex; align-items: center; justify-content: space-between; max-width: 604px; height: 58px; margin: 0 auto; padding: 0 22px; }
+  header a { padding: 8px 0; font-size: 24px; line-height: 1.6; font-weight: 700; color: #fff; text-decoration: none; }
+  header nav { display: flex; gap: 18px; }
+  header nav a { font-size: 16px; font-weight: 400; }
   footer { max-width: 604px; margin: 0 auto; padding: 22px 22px 34px; color: #536079; font-size: 15px; }
 </style>
 </head>
 <body>
-<header><a href="/">공B731</a></header>
+<header><div><a href="/">공B731</a><nav><a href="/#posts">글 목록</a><a href="/author/">저자 백</a></nav></div></header>
 <main>
 <h1>원 몇 개면 고양이가 될까?</h1>
 <p>동그라미만 가지고 고양이를 그릴 수 있을까요? 아래 막대를 밀어 원을 늘려 보세요.</p>
