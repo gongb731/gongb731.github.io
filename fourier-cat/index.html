@@ -12,6 +12,9 @@
 <meta name="robots" content="noindex">
 <title>고양이를 그리려면 동그라미가 몇 개나 필요할까</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: #172235; font: 18px/1.75 Pretendard, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
@@ -30,8 +33,18 @@
   .go { width: 4em; }
   button:hover { text-decoration: underline; text-underline-offset: 4px; }
   button:disabled, input:disabled { opacity: .45; cursor: default; }
-  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #5fa8d3; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #5fa8d3; outline-offset: 2px; }
   input[type=range] { width: 100%; height: 44px; accent-color: #256f99; margin: 0; }
+  details { margin: 0 0 12px; }
+  summary { cursor: pointer; list-style: none; width: fit-content; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: #256f99; font-weight: 700; margin-left: 4px; }
+  summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  details[open] .open, details:not([open]) .close { display: none; }
+  details .in { margin-top: 10px; padding-left: 16px; border-left: 3px solid #5fa8d3; }
+  details ul { margin: 0 0 8px; padding-left: 1.2em; }
+  .katex { font-size: 1.08em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; margin: 14px 0; }
   label { display: block; }
   figure { margin: 18px 0 16px; }
   figure img { display: block; width: 100%; max-width: 260px; height: auto; }
@@ -56,7 +69,18 @@
 <p class="say" id="catSay" aria-live="polite"></p>
 <div class="bar"><button id="catStop" class="go">멈추기</button><input id="catB" type="range" min="0" max="7" value="0" aria-label="원의 수"></div>
 <p>옅은 선이 우리가 그리려고 하는 고양이입니다.</p>
-<p>오차는 전체 그림 너비를 10cm로 보았을 때, 연필이 있어야 할 자리에서 벗어난 정도입니다.</p>
+<p>오차는 전체 그림 너비를 10cm로 보았을 때, 연필이 있어야 할 자리에서 벗어난 정도의 평균을 의미합니다.</p>
+<details class="more"><summary>오차를 좀 더 자세히 설명하면, <span class="open">더보기</span><span class="close">접기</span></summary>
+<div class="in">
+<p>원래 고양이 선을 같은 간격으로 \(M\)번 나눠 점을 찍고(맨 위 고양이와 직접 그린 그림은 \(M=1024\), 눈동자까지 그린 고양이는 \(M=8192\)), 같은 순간에 원 \(N\)개의 맨 끝에 달린 연필이 있는 자리와의 거리를 잰 값입니다.</p>
+<p>거리를 제곱해 평균한 뒤 제곱근을 씌웁니다(root mean squared error, RMSE).</p>
+<p>원래 선의 \(m\)번째 점을 \(z(t_m)\), 같은 순간 연필의 자리를 \(z_N(t_m)\)이라고 쓰면 이렇습니다.</p>
+$$E_N=\sqrt{\frac{1}{M}\sum_{m=0}^{M-1}\bigl|\,z(t_m)-z_N(t_m)\,\bigr|^2}$$
+<p>실제 계산할 때는 파르스발의 정리(Parseval's theorem)에 의해서 다음과 같이 계산할 수도 있고요.</p>
+$$E_N=\sqrt{\sum_{\text{버린 }k}|c_k|^2}$$
+<ul><li>\(c_k\)는 빠르기가 \(k\)인 원의 크기와 출발하는 방향입니다. \(|c_k|\)가 그 원의 반지름이고, 쓰지 않고 버린 원들의 반지름 제곱을 모두 더한 것이 오차의 제곱이 됩니다.</li></ul>
+</div>
+</details>
 
 <h2>원 끝에 원을 달았을 뿐입니다</h2>
 <p>큰 원의 끝에 작은 원을 달고, 작은 원의 끝에 연필이 있다고 해볼게요.</p>
