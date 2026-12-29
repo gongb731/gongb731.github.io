@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>고양이를 그리려면 동그라미가 몇 개나 필요할까?</title>
+<title>고양이를 그리려면 동그라미가 몇 개나 필요할까</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   * { box-sizing: border-box; }
@@ -48,7 +48,7 @@
 <body>
 <header><div><a href="/">공B731</a><nav><a href="/#posts">글 목록</a><a href="/author/">저자 백</a></nav></div></header>
 <main>
-<h1>고양이를 그리려면 동그라미가 몇 개나 필요할까?</h1>
+<h1>고양이를 그리려면 동그라미가 몇 개나 필요할까</h1>
 <p>동그라미만 가지고 고양이를 그릴 수 있을까요?</p>
 <p>아래의 막대를 밀어 원을 늘리면서 어떤 그림이 보이는지 확인해보세요.</p>
 <canvas id="cat" role="img" aria-label="돌아가는 원들이 고양이 윤곽을 그리는 그림"></canvas>
@@ -66,7 +66,8 @@
 <label>작은 원의 빠르기 <span id="spv"></span><input id="sp" type="range" min="2" max="9" value="4"></label>
 <label>작은 원의 크기 <span id="szv"></span><input id="sz" type="range" min="0" max="80" value="30"></label>
 </div></div>
-<p>신기하죠? 고양이도 원을 더 많이 달았을 뿐입니다.</p>
+<p>고양이도 마찬가지로, 원을 더 많이 달았을 뿐입니다.</p>
+<p>신기하죠?</p>
 
 <h2>어떤 원을 달지는 어떻게 정할까</h2>
 <p>푸리에 변환으로 정합니다.</p>
@@ -81,7 +82,7 @@
 <button id="freeNew">다시 그리기</button>
 
 <h2>좀 더 자세히 볼까요?</h2>
-<p>눈과 수염, 털까지 모두 이어 선 하나로 만든 고양이입니다.</p>
+<p>눈과 수염, 털을 모두 이어 선 하나로 만든 고양이입니다.</p>
 <p>원이 몇 개일 때 고양이로 보이나요? 눈동자는 언제 제대로 보이나요?</p>
 <canvas id="fur" role="img" aria-label="원의 합으로 그린 정교한 고양이 얼굴"></canvas>
 <div class="read"><span id="furN"></span><span id="furE"></span></div>
@@ -96,7 +97,7 @@
 
 <h2>푸리에를 고양이 그릴 때만 쓰시렵니까</h2>
 <p>도는 원을 옆에서 보면 점이 위아래로 오르내리고, 그 움직임을 시간에 따라 펼치면 물결이 됩니다.</p>
-<p>그래서 소리나 전파도 같은 방법으로 나눠볼 수 있죠. 와이파이와 휴대전화도 푸리에 변환을 씁니다.</p>
+<p>그런데 소리나 전파도 같은 방법으로 나눠볼 수 있죠. 와이파이와 휴대전화도 푸리에 변환을 씁니다.</p>
 
 <p>이게 왜 중요하냐면, <a href="/why-fourier/">푸리에 변환은 왜 중요할까?</a></p>
 </main>
@@ -218,7 +219,7 @@ $('free').onpointermove = e => { if (!pen) return; const p = spot(e), q = pen.at
 $('free').onpointerup = $('free').onpointercancel = () => {
   if (!pen) return; const p = pen; pen = null; const w = Math.max(...[0, 1].map(j => Math.max(...p.map(v => v[j])) - Math.min(...p.map(v => v[j]))));
   if (p.length < 8 || w < 60) return askDraw('조금 더 크게, 천천히 그려 주세요');
-  free.d = analyse(p, 1024, w); $('freeB').disabled = $('freeGo').disabled = false; setFree(16); if (!calm) free.play(true); $('freeGo').textContent = GO[+free.on];
+  free.d = analyse(p, 1024, w); $('freeB').disabled = $('freeGo').disabled = false; setFree(16); free.play(true); /* 독자가 손을 뗀 결과라 움직임 줄이기 설정에서도 돈다 */ $('freeGo').textContent = GO[+free.on];
 };
 $('freeB').oninput = () => setFree(STEPS[$('freeB').value]); $('freeGo').onclick = () => { free.play(!free.on); $('freeGo').textContent = GO[+free.on]; }; $('freeNew').onclick = () => askDraw(); askDraw(); document.fonts.ready.then(() => { if (!free.d && !pen) askDraw(); });
 
